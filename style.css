@@ -1,0 +1,40 @@
+*{
+    font-family: monospace;
+}
+
+html{
+    background-color: rgb(23, 23, 40);
+    color: white;
+    text-align: center;
+}
+
+input{
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+input[type=file]::file-selector-button{
+    border: 3px solid white;
+    font-family: monospace;
+    border-radius: 3px;
+    background-image: linear-gradient(to right, rgb(190, 215, 241), rgb(52, 135, 199));
+    width: 100px;
+    height: 30px;
+}
+
+input[type=file]::file-selector-button:hover{
+    border: 3px solid white;
+    font-family: monospace;
+    border-radius: 3px;
+    background-image: linear-gradient(to right, rgb(225, 233, 243), rgb(33, 37, 83));
+    width: 100px;
+    height: 30px;
+}
+
+#canvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -10;
+}

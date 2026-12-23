@@ -3,17 +3,21 @@
     <head>
         <meta charset="UTF-8">
         <title>Audio Visualiser</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <input type="file" id="file" accept="audio/*">
         <audio id="audio" controls></audio>
-        <canvas id="canvas" width="800" height="300"></canvas>
+        <canvas id="canvas"></canvas>
 
         <script>
             const file = document.getElementById("file"); // file uploader
             const audio = document.getElementById("audio"); // you play audio through this
             const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
             const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
 
             file.onchange = () => { // makes the function run whenever you upload a file
                 if (!file.files.length) return; // only run if a file was selected
@@ -67,7 +71,7 @@
                     bars.push([
                         `hsl(${i / data.length * 10 + 220}, 80%, ${100 - (i / data.length * 80 + 10)}%)`, 
                         i * barWidth,
-                        canvas.height - height,
+                        height,
                         barWidth,
                         height,
                     ])
@@ -75,13 +79,19 @@
 
                 // Drawing bars
                 for (let i = 0; i < bars.length; i++){
+                    if (maxHeight == 0){
+                        break;
+                    }
+
+                    console.log(maxHeight);
+
                     ctx.fillStyle = bars[i][0];
 
                     ctx.fillRect(
                         bars[i][1],
                         bars[i][2],
                         bars[i][3],
-                        bars[i][4] / maxHeight * 10
+                        bars[i][4] / maxHeight * canvas.height
                     );
                 }
 
