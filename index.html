@@ -35,7 +35,8 @@
                     source.connect(analyzer); // connect analyzer to the audio 
                     analyzer.connect(audioCtx.destination); // send to your speakers
 
-                    analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+                    analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
+                    analyzer.smoothingTimeConstant = 0.9;
 
                     data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -52,17 +53,35 @@
 
                 const barWidth = canvas.width / data.length; // define a bar width
 
-                for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-                    // Creating bars
-                    const height = (data[i] / 255) * canvas.height + Math.abs((i - data.length) / 2);
+                let bars = [];
+                let maxHeight = 0;
 
-                    ctx.fillStyle = `hsl(${i / data.length * 10 + 220}, 80%, ${100 - (i / data.length * 80 + 10)}%)`;
+                for (let i = 0; i < data.length; i++) {
+                    // Creating bars to add to array
+                    const height = (data[i] - Math.abs((i - (data.length / 2)))) / analyzer.fftSize * canvas.height * (i - Math.abs((i - (data.length / 2))) * 0.5 + ((data.length - i) * data[i] / 1245)) / 9;
 
-                    ctx.fillRect(
+                    if (height > maxHeight){
+                        maxHeight = height;
+                    }
+
+                    bars.push([
+                        `hsl(${i / data.length * 10 + 220}, 80%, ${100 - (i / data.length * 80 + 10)}%)`, 
                         i * barWidth,
                         canvas.height - height,
-                        barWidth - 1,
-                        height
+                        barWidth,
+                        height,
+                    ])
+                }
+
+                // Drawing bars
+                for (let i = 0; i < bars.length; i++){
+                    ctx.fillStyle = bars[i][0];
+
+                    ctx.fillRect(
+                        bars[i][1],
+                        bars[i][2],
+                        bars[i][3],
+                        bars[i][4] / maxHeight * 10
                     );
                 }
 
